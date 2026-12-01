@@ -9,6 +9,7 @@ Demo project for push notifications in .NET MAUI using **Azure Notification Hubs
 | --- | --- |
 | [docs/MauiPushNotifications.pptx](docs/MauiPushNotifications.pptx) | 23-slide technical deck: architecture, hub/FCM/APNs provisioning, Android and iOS setup, installation registration, sending from C#, testing and troubleshooting. Speaker notes on every slide. |
 | [docs/MauiPushNotifications.pdf](docs/MauiPushNotifications.pdf) | PDF export of the deck for quick reading or sharing. |
+| [Content/](Content/README.md) | Written content for every slide: expanded detail, code, pitfalls and a presenter script. One file per slide. |
 
 ## The path the deck describes
 
