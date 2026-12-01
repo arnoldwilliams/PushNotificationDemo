@@ -37,6 +37,14 @@ Each file maps one-to-one to a slide, in deck order. Together they are three thi
 | 22 | [22-takeaways.md](22-takeaways.md) | Key takeaways |
 | 23 | [23-references.md](23-references.md) | References |
 
+## PDF versions
+
+Every document in this folder also ships as a PDF with the same base name
+(`01-title-and-scope.md` → `01-title-and-scope.pdf`), so the pack can be printed, attached to a
+ticket, or read offline. The PDFs are generated from the Markdown with WeasyPrint, so links stay
+clickable and the layout is A4 with running headers and page numbers. The Markdown remains the
+source of truth — edit the `.md`, then regenerate.
+
 ## Conventions used in the code samples
 
 The samples are illustrative, not a compilable project. They assume:
