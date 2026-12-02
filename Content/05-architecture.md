@@ -15,6 +15,8 @@ flowchart LR
     E -.->|"5. OS delivery"| A
 ```
 
+Mermaid source: [`diagrams/05-architecture.mmd`](diagrams/05-architecture.mmd)
+
 ## Trust boundaries
 
 | Component | Holds | Must never hold |

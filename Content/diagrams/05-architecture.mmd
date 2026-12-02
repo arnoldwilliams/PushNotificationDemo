@@ -1,0 +1,24 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#e8f2fb", "primaryTextColor": "#0b1f33", "primaryBorderColor": "#0078d4", "lineColor": "#5a6f83", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif"}}}%%
+%% Architecture at a glance — Content/05-architecture.md, slide 05
+flowchart LR
+    app["MAUI app<br/>Android + iOS"]
+    api["Backend API<br/>ASP.NET Core"]
+    hub["Azure Notification Hub<br/>installations + tags"]
+    fcm["FCM v1<br/>Android transport"]
+    apns["APNs<br/>iOS transport"]
+
+    app -->|"1. POST installation"| api
+    api -->|"2. CreateOrUpdateInstallation"| hub
+    api -->|"3. Send"| hub
+    hub -->|"4a"| fcm
+    hub -->|"4b"| apns
+    fcm -.->|"5. OS delivery"| app
+    apns -.->|"5. OS delivery"| app
+
+    classDef client fill:#e8f2fb,stroke:#0078d4,stroke-width:1.5px,color:#0b1f33
+    classDef server fill:#f4f7fa,stroke:#0b1f33,stroke-width:1px,color:#0b1f33
+    classDef pns fill:#fff4e5,stroke:#e8a33d,stroke-width:1.5px,color:#0b1f33
+
+    class app client
+    class api,hub server
+    class fcm,apns pns

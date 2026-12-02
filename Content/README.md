@@ -37,6 +37,16 @@ Each file maps one-to-one to a slide, in deck order. Together they are three thi
 | 22 | [22-takeaways.md](22-takeaways.md) | Key takeaways |
 | 23 | [23-references.md](23-references.md) | References |
 
+## Diagrams
+
+The deck has two diagrams, and both are kept as standalone Mermaid sources in
+[`diagrams/`](diagrams/README.md) so they can be re-rendered or edited on their own:
+
+| Diagram | Source | Used on |
+| --- | --- | --- |
+| Architecture at a glance | [diagrams/05-architecture.mmd](diagrams/05-architecture.mmd) | Slide 05 |
+| End-to-end message flow | [diagrams/06-message-flow.mmd](diagrams/06-message-flow.mmd) | Slide 06 |
+
 ## PDF versions
 
 Every document in this folder also ships as a PDF with the same base name

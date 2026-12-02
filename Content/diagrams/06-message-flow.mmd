@@ -1,0 +1,18 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#e8f2fb", "primaryTextColor": "#0b1f33", "primaryBorderColor": "#0078d4", "lineColor": "#5a6f83", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "actorBkg": "#e8f2fb", "actorBorder": "#0078d4", "actorTextColor": "#0b1f33", "signalColor": "#5a6f83", "signalTextColor": "#0b1f33", "noteBkgColor": "#eef5fc", "noteBorderColor": "#0078d4", "noteTextColor": "#0b1f33", "sequenceNumberColor": "#ffffff"}}}%%
+%% End-to-end message flow — Content/06-message-flow.md, slide 06
+sequenceDiagram
+    autonumber
+    participant App as MAUI app
+    participant API as Backend API
+    participant Hub as Notification Hub
+    participant PNS as FCM / APNs
+
+    App->>PNS: register with the OS
+    PNS-->>App: token / device token
+    App->>API: POST /api/installations
+    Note right of API: id, platform, handle, tags
+    API->>Hub: CreateOrUpdateInstallationAsync
+    API->>Hub: Send…NotificationAsync(tagExpression)
+    Hub->>PNS: platform-specific payload
+    PNS-->>App: notification
+    Note over App,PNS: foreground · background · terminated

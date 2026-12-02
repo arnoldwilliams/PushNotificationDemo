@@ -17,6 +17,8 @@ sequenceDiagram
     PNS-->>App: notification (foreground / background / terminated)
 ```
 
+Mermaid source: [`diagrams/06-message-flow.mmd`](diagrams/06-message-flow.mmd)
+
 ## Step by step
 
 **1. Get the handle.** The OS issues an FCM registration token (Android) or an APNs device token
